@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flask Demo</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        gap: 1rem;
+      }
+
+      button {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      #result {
+        min-height: 1.5rem;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Flask + Docker</h1>
+    <button type="button" id="hello-btn">Поздороваться</button>
+    <p id="result" aria-live="polite"></p>
+
+    <script>
+      const helloButton = document.getElementById("hello-btn");
+      const resultElement = document.getElementById("result");
+
+      helloButton.addEventListener("click", async () => {
+        resultElement.textContent = "Загрузка…";
+
+        try {
+          const response = await fetch("/api/hello");
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          resultElement.textContent = data.message;
+        } catch (error) {
+          resultElement.textContent = `Ошибка: ${error.message}`;
+        }
+      });
+    </script>
+  </body>
+</html>
